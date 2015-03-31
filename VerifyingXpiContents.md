@@ -17,7 +17,7 @@ Convention used in commands below:
 - `ipfs-firefox-addon1.xpi` and `ipfs-firefox-addon2.xpi` are equal and match Git sources
 -  `ipfs-firefox-addon3.xpi` contains changes not present in current sources
 
-### Compare SHA-256 of two XPI packages
+### Compare SHA-256
 
 Note that XPIs are unzipped before being piped to `sha256sum`:
 ```bash
