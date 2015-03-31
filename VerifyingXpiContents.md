@@ -3,7 +3,7 @@
 The Firefox platform has no mechanisms to restrict the privileges of add-ons 
 and add-on code is fully trusted by Firefox. 
 
-Security-conscious users should confirm that downloaded XPI package does match sources from Git BEFORE installation.
+Security-conscious users should confirm that downloaded XPI package does match source code BEFORE installation.
 
 Required steps:
 
