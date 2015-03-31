@@ -1,14 +1,21 @@
-This page provides a way to confirm that XPI package match sources from Git.
+# Security Considerations
+
+The Firefox platform has no mechanisms to restrict the privileges of add-ons 
+and add-on code is fully trusted by Firefox. 
+
+Security-conscious users should confirm that downloaded XPI package does match sources from Git.
 
 Required steps:
 
 1. Download XPI package in version that is to be verified
 2. Checkout sources of the [same tag](https://github.com/lidel/ipfs-firefox-addon/tags)
-2. Build XPI package from sources using `cfx xpi` command from [Addon SDK](https://developer.mozilla.org/en-US/Add-ons/SDK/Tutorials/Installation).
+2. Build XPI package from sources using `cfx xpi` command from [Addon SDK](https://developer.mozilla.org/en-US/Add-ons/SDK/Tutorials/Installation).    
    As a result, you will have two XPI files which are in fact just ZIPs with different extension.   
 3. Unzip contents and compare manually or use handy one-liners below.
 
-Convention used in commands below: `ipfs-firefox-addon1.xpi` and `ipfs-firefox-addon2.xpi` are equal, but `ipfs-firefox-addon3.xpi` contains changes not present in current sources
+Convention used in commands below: 
+- `ipfs-firefox-addon1.xpi` and `ipfs-firefox-addon2.xpi` are equal and match Git sources
+-  `ipfs-firefox-addon3.xpi` contains changes not present in current sources
 
 ### Compare SHA-256 of two XPI packages
 
@@ -33,11 +40,11 @@ not_same
 
 ### Inspect differences
 
-One way to check for differences between two XPIs is to list sorted contents with CRC-32 checksum:
+It is possible to list package contents with CRC-32 checksums provided by ZIP container:
 ```bash
 $ unzip -v -l ipfs-firefox-addon1.xpi | cut -c 1-9,59-,49-57 | sort -k3
 ```
-To compare two files in one command:
+To compare two packages in one command:
 ```bash
 $ diff <(unzip -v -l ipfs-firefox-addon1.xpi | cut -c 1-9,59-,49-57 | sort -k3) <(unzip -v -l ipfs-firefox-addon3.xpi | cut -c 1-9,59-,49-57 | sort -k3) && echo same || echo not_same
 ```
